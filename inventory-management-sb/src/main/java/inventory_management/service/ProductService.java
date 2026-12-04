@@ -2,6 +2,7 @@ package inventory_management.service;
 
 import inventory_management.entity.Product;
 import inventory_management.repository.ProductRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,10 +17,11 @@ public class ProductService {
     private ProductRepository productRepository;
 
     public List<Product> searchProducts(String name) {
+        Sort sort = Sort.by("id");
         if (name == null || name.isBlank()) {
-            return productRepository.findAll();
+            return productRepository.findAll(sort);
         }
-        return productRepository.findByNameContainingIgnoreCase(name);
+        return productRepository.findByNameContainingIgnoreCase(name, sort);
     }
 
     @Transactional
