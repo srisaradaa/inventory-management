@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { IoMdAdd } from "react-icons/io";
+import { FaSearch } from "react-icons/fa";
 import ProductRow from "./ProductRow";
 import api from '../api/ProductApi';
 import ProductForm from "./ProductForm";
@@ -11,6 +12,7 @@ const ProductTable = () => {
   const [open, setOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
   const [deletingProduct, setDeletingProduct] = useState(null);
+  const [inputText, setInputText] = useState('');
 
   const fetchProducts = () => {
     api.get("", {
@@ -47,16 +49,54 @@ const ProductTable = () => {
     setEditingProduct(null); 
     setOpen(true);
   }
+
+  const saveInputText = (event) => {
+    setInputText(event.target.value);
+  }
+
+  const searchProducts = () => {
+    api.get("", {
+      params: {
+        name: inputText
+      }
+    })
+    .then((response) => {
+      setProducts(response.data)
+  })
+    .catch((error) => console.log(error));
+  }
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      searchProducts();
+    }
+  }
   
   return (
-    <div>
-      <h1 className="font-semibold mb-5 pl-3 text-xl text-white py-3 bg-emerald-800">Products</h1>
-      <button
-        onClick={handleAdd}
-        className="mb-4 bg-emerald-700 text-white px-4 py-2 ml-3 rounded-md flex items-center gap-1 cursor-pointer">
-        <IoMdAdd className="text-lg"/>
-        Add Product
-      </button>
+    <div className="pb-6">
+      <h1 className="font-semibold pl-3 text-xl text-white py-3 w-full bg-emerald-800">Products</h1>
+      <div className="flex justify-between px-3 py-5">
+        <button
+          onClick={handleAdd}
+          className="bg-emerald-700 text-white px-4 py-2 rounded-md flex items-center gap-1 cursor-pointer">
+          <IoMdAdd className="text-lg"/>
+          Add Product
+        </button>
+        <div className="flex items-center border-2 border-emerald-600 rounded-sm ">
+          <input
+          className="px-3 py-2 outline-0 w-85 h-full"
+          onChange={saveInputText}
+          value={inputText}
+          onKeyDown={handleKeyDown}
+          type="text" 
+          placeholder="Search"/>
+          <button
+            className="border-l bg-emerald-50 border-l-emerald-600 h-full px-2 py-1 cursor-pointer"
+            onClick={searchProducts}>
+            <FaSearch />
+          </button>
+        </div>
+      </div>
       <table className="w-full">
         <thead>
           <tr>
@@ -74,6 +114,7 @@ const ProductTable = () => {
           ))}
         </tbody>
       </table>
+      {products.length === 0 && <p className="text-center mt-5 text-gray-500">No Products Found.</p>}
       {open && <ProductForm key={editingProduct?.id ?? "new"} open={open} setOpen={setOpen} product={editingProduct} onSaved={fetchProducts} />}
       { deletingProduct && <DeleteConfirmDialog deletingProduct={deletingProduct} setDeletingProduct={setDeletingProduct} deleteProduct={deleteProduct} />}
     </div>

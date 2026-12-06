@@ -2,6 +2,7 @@ import Modal from '@mui/material/Modal';
 import { useForm } from 'react-hook-form';
 import { FaRegEdit } from "react-icons/fa";
 import { IoAddCircleOutline } from "react-icons/io5";
+import { IoIosClose } from "react-icons/io";
 import api from '../api/ProductApi';
 
 const ProductForm = ({ open, setOpen, product, onSaved }) => {
@@ -42,12 +43,18 @@ const ProductForm = ({ open, setOpen, product, onSaved }) => {
       <div className='w-full h-full flex items-center justify-center'>
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className='bg-white flex flex-col py-5 px-6'>
+          className='bg-white flex flex-col py-5 px-6 relative w-96'>
+          <button
+            type='button'
+            onClick={handleClose}
+            className='absolute right-2 top-2 cursor-pointer'>
+            <IoIosClose className='w-9 h-9 text-emerald-700'/>
+          </button>
           <h1 className='font-bold text-xl text-emerald-700 flex items-center gap-3 justify-center'>
             {product ? <FaRegEdit /> : <IoAddCircleOutline />}
             {product ? "Edit Product" : "Add Product"}
           </h1>
-          <hr className='text-gray-400 mt-1 mb-3 w-80'/>
+          <hr className='text-gray-400 mt-1 mb-3'/>
           <label
             className='font-semibold text-[17px]'
             htmlFor="name">

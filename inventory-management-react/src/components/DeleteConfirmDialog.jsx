@@ -20,7 +20,7 @@ const DeleteConfirmDialog = ({ deletingProduct, setDeletingProduct, deleteProduc
               No
             </button>
             <button 
-              className='border-red-700 border-2  hover:bg-red-700 px-6 py-2 rounded-sm text-sm transition-colors duration-200' 
+              className='border-red-700 border-2  hover:bg-red-700 hover:text-white px-6 py-2 rounded-sm text-sm transition-colors duration-200' 
               onClick={() => deleteProduct(deletingProduct)}>
               Yes, delete
             </button>
