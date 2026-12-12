@@ -112,7 +112,7 @@ const ProductTable = () => {
             secondaryColor="#a7f3d0"
             ariaLabel="oval-loading"
           />
-          <p className="text-gray-500">Loading products. The server may take a moment to wake up.</p>
+          <p className="text-gray-500">Fetching Products..</p>
         </div>
       ) : (
         <>
